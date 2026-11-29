@@ -12,7 +12,7 @@ const SHEET = {
 };
 // ======================================
 // шлях до головного фото товару
-window.pimg=p=>(p.ph&&p.ph[0])||`img/products/${p.s}.jpg`;
+window.pimg=p=>(p.ph&&p.ph[0])||`${p.s}.jpg`;
 (function(){
   const me=document.currentScript, next=(me.dataset.next||'').split(',').filter(Boolean);
   const KEY='sheet12v';
@@ -40,7 +40,7 @@ window.pimg=p=>(p.ph&&p.ph[0])||`img/products/${p.s}.jpg`;
       // «Файл фото»: одне або кілька фото через кому / новий рядок — ім'я файлу з img/products або повне посилання https://...
       const pics=g(r,'Файл фото').split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean)
         .filter(x=>/^https?:\/\//i.test(x)||!window.PHOTOS||window.PHOTOS.has(x.replace(/\.(jpe?g|png|webp)$/i,'')))
-        .map(x=>/^https?:\/\//i.test(x)?x:'img/products/'+(/\.(jpe?g|png|webp)$/i.test(x)?x:x+'.jpg'));
+        .map(x=>/^https?:\/\//i.test(x)?x:(/\.(jpe?g|png|webp)$/i.test(x)?x:x+'.jpg'));
       const file=g(r,'Файл фото').split(/[\n,;]+/)[0].trim().replace(/\.jpe?g$/i,'');
       const sp=g(r,'Характеристики').split(/\r?\n|;\s*/).map(s=>s.trim()).filter(Boolean)
         .map(s=>{const k=s.indexOf(':');return k>0?[s.slice(0,k).trim(),s.slice(k+1).trim()]:null}).filter(x=>x&&x[1]);
