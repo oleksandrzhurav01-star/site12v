@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оплата і доставка — 12 Вольт</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a href="index.html"><img class="logo" src="img/logo.png" alt="12 Вольт"></a>
+  <nav><a href="index.html">Головна</a><a href="catalog.html">Каталог</a><a href="about.html">Про компанію</a><a href="contacts.html">Контакти</a></nav>
+  <div class="right"><a class="ibtn" id="viberTop" title="Viber">💬</a><a class="ibtn" id="callTop" title="Подзвонити">📞</a><button class="ibtn cartb" id="cartBtn">🛒<span id="cartN">0</span></button></div>
+</div></header>
+<main class="wrap info">
+  <h1 class="ph">Оплата, доставка та повернення</h1>
+  <h2>Доставка</h2>
+  <p><b>Нова Пошта</b> — у відділення або поштомат по всій Україні, зазвичай 1–3 дні. Вартість — за тарифами перевізника.</p>
+  <p><b>Укрпошта</b> — у ваше відділення, вартість за тарифами перевізника.</p>
+  <p><b>Самовивіз</b> — з магазину за адресою вул. Гетьмана Мазепи, 27А, Івано-Франківськ.</p>
+  <h2>Оплата</h2>
+  <p><b>Карткою онлайн</b> — Visa, Mastercard, Apple Pay, Google Pay. Платіж проходить на захищеній сторінці monobank, дані картки не передаються магазину.</p>
+  <p><b>Накладений платіж</b> — оплата при отриманні у відділенні (перевізник бере комісію за переказ).</p>
+  <p><b>У магазині</b> — готівкою або карткою при самовивозі.</p>
+  <h2>Повернення та обмін</h2>
+  <p>Повернення й обмін товару належної якості — протягом 14 днів відповідно до Закону України «Про захист прав споживачів», якщо товар не був у використанні та збережено його товарний вигляд і упаковку. Гарантійні випадки — за гарантійними умовами виробника.</p>
+  <p>Кошти за оплачений онлайн товар повертаються на ту саму картку.</p>
+  <h2>Продавець</h2>
+  <p class="fill">ФОП ____________________ (ПІБ), РНОКПП __________, адреса: ____________________.<br>Телефон: +380 50 710 88 42.</p>
+</main>
+<footer><div class="wrap">© 12 Вольт, Івано-Франківськ. Ціни та наявність уточнюйте за телефоном. · <a href="dostavka-oplata.html">Оплата і доставка</a></div></footer>
+<div id="shade"></div>
+<aside id="drawer">
+  <div class="dh"><b>Кошик</b><button id="closeCart">✕</button></div>
+  <div id="items"></div>
+  <div class="df"><div id="total"></div>
+    <button class="btn pri" id="send">💬 Надіслати замовлення у Viber</button>
+    <a class="btn out" id="callCart">📞 Подзвонити</a>
+    <small>Або замовте через месенджер — список товарів скопіюється автоматично.</small></div>
+</aside>
+<div id="toast"></div>
+<script src="photos.js"></script>
+<script src="sheet.js" data-next="app.js,extras.js"></script>
+</body>
+</html>

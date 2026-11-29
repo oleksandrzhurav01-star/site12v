@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" fill="none">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a3050"/><stop offset=".55" stop-color="#161a2c"/><stop offset="1" stop-color="#0d0f18"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4e5ca8" stop-opacity=".2"/><stop offset=".5" stop-color="#8a9be8"/><stop offset="1" stop-color="#b9c4ff"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6f80cf" stop-opacity=".55"/><stop offset="1" stop-color="#1b2040" stop-opacity=".9"/>
+    </linearGradient>
+    <radialGradient id="beam" cx="0" cy=".5" r="1">
+      <stop offset="0" stop-color="#c9d2ff" stop-opacity=".55"/><stop offset="1" stop-color="#6577c8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floor" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#6577c8" stop-opacity=".45"/><stop offset="1" stop-color="#6577c8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rim" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#3a4170"/><stop offset=".7" stop-color="#151827"/><stop offset="1" stop-color="#0a0b12"/>
+    </radialGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  <!-- світло на підлозі -->
+  <ellipse cx="410" cy="268" rx="400" ry="34" fill="url(#floor)"/>
+  <!-- промінь фар -->
+  <path d="M770 178 L820 140 L820 230 Z" fill="url(#beam)"/>
+  <!-- лінії швидкості -->
+  <g stroke="#6f80cf" stroke-linecap="round" opacity=".45">
+    <path d="M0 150 H90" stroke-width="2"/><path d="M10 185 H70" stroke-width="2"/><path d="M0 225 H110" stroke-width="2"/>
+  </g>
+
+  <!-- кузов -->
+  <path d="M48 222 L46 186 Q48 160 80 154 L180 142 Q240 96 312 82 Q392 68 462 74 Q522 82 574 120 L692 140 Q752 150 772 178 L776 208 Q774 222 756 226 L664 226 A62 62 0 0 0 540 226 L270 226 A62 62 0 0 0 146 226 L68 226 Q50 225 48 222 Z"
+        fill="url(#body)" stroke="url(#edge)" stroke-width="2.5" filter="url(#glow)"/>
+  <!-- вікна -->
+  <path d="M206 140 Q252 104 312 92 L338 90 L338 136 Z" fill="url(#glass)"/>
+  <path d="M352 89 L452 84 Q508 88 548 122 L352 134 Z" fill="url(#glass)"/>
+  <!-- лінія борту -->
+  <path d="M90 170 Q300 158 740 168" stroke="#8a9be8" stroke-opacity=".55" stroke-width="2"/>
+  <path d="M345 140 V206" stroke="#8a9be8" stroke-opacity=".25" stroke-width="1.5"/>
+  <!-- фара і ліхтар -->
+  <path d="M742 160 Q762 162 770 176 L748 176 Z" fill="#dfe5ff" filter="url(#glow)"/>
+  <path d="M50 172 L74 168 L74 182 L50 184 Z" fill="#ff4d6d" opacity=".85" filter="url(#glow)"/>
+
+  <!-- колеса -->
+  <g>
+    <circle cx="208" cy="226" r="50" fill="url(#rim)" stroke="#2a2f4a" stroke-width="6"/>
+    <circle cx="208" cy="226" r="30" stroke="#8a9be8" stroke-opacity=".7" stroke-width="3"/>
+    <g stroke="#6f80cf" stroke-width="4" stroke-linecap="round" opacity=".8">
+      <path d="M208 200 V252"/><path d="M182 226 H234"/><path d="M190 208 L226 244"/><path d="M226 208 L190 244"/>
+    </g>
+    <circle cx="208" cy="226" r="7" fill="#b9c4ff"/>
+  </g>
+  <g>
+    <circle cx="602" cy="226" r="50" fill="url(#rim)" stroke="#2a2f4a" stroke-width="6"/>
+    <circle cx="602" cy="226" r="30" stroke="#8a9be8" stroke-opacity=".7" stroke-width="3"/>
+    <g stroke="#6f80cf" stroke-width="4" stroke-linecap="round" opacity=".8">
+      <path d="M602 200 V252"/><path d="M576 226 H628"/><path d="M584 208 L620 244"/><path d="M620 208 L584 244"/>
+    </g>
+    <circle cx="602" cy="226" r="7" fill="#b9c4ff"/>
+  </g>
+</svg>

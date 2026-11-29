@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рамки та перехідники — купити в Івано-Франківську | 12 Вольт</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a href="index.html"><img class="logo" src="img/logo.png" alt="12 Вольт"></a>
+  <nav><a href="index.html">Головна</a><a href="catalog.html" class=active>Каталог</a><a href="about.html">Про компанію</a><a href="contacts.html">Контакти</a></nav>
+  <div class="right"><a class="ibtn" id="viberTop" title="Viber">💬</a><a class="ibtn" id="callTop" title="Подзвонити">📞</a><button class="ibtn cartb" id="cartBtn">🛒<span id="cartN">0</span></button></div>
+</div></header>
+<main class="wrap" id="catalog">
+  <p class="crumbs"><a href="index.html">Головна</a> › <a href="catalog.html">Каталог</a> › Рамки та перехідники</p>
+  <h1 class="ph">Рамки та перехідники</h1>
+  <p class="intro">Дозволяє акуратно й без переробок встановити магнітолу в штатне місце. Товарів у розділі: 20. Наявність і ціни уточнюйте в консультанта.</p>
+  <div id="tiles" class="tiles scroll"></div>
+  <div class="searchbar">
+    <input id="q" type="search" placeholder="🔎 Пошук: назва, бренд, модель (напр. «mvh 29» або «jbl 6x9»)">
+    <select id="sort"><option value="">За замовчуванням</option><option value="asc">Спочатку дешевші</option><option value="desc">Спочатку дорожчі</option><option value="name">За назвою А–Я</option></select>
+    <button class="btn out" id="fToggle">⚙ Фільтри</button>
+  </div>
+  <div class="layout">
+    <aside class="filters" id="filters">
+      <div class="fh"><b>Фільтри</b><button id="fClose">✕</button></div>
+      <div class="fblock"><h4>Ціна</h4>
+        <div class="prange"><input id="fMin" type="number" min="0" placeholder="від"><span>—</span><input id="fMax" type="number" min="0" placeholder="до"></div></div>
+      <div class="fblock"><h4>Бренд</h4><div id="brands"></div><button class="link" id="brandMore"></button></div>
+      <div class="fblock"><label class="chk"><input type="checkbox" id="fPhoto"> Тільки з фото</label>
+        <label class="chk"><input type="checkbox" id="fPrice"> Тільки з ціною</label></div>
+      <button class="btn out" id="reset">Скинути фільтри</button>
+      <button class="btn pri fshow" id="fApply">Показати результати</button>
+    </aside>
+    <section>
+      <div id="active" class="active"></div>
+      <p id="count" class="count"></p>
+      <div id="grid" class="grid"></div>
+      <button id="more" class="btn out more">Показати ще</button>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap">📍 <a id="addr" target="_blank" rel="noopener"></a> · 📞 <a id="phoneLink"></a> · <span id="hours"></span> · <a href="dostavka-oplata.html">Оплата і доставка</a></div></footer>
+<div id="shade"></div>
+<aside id="drawer">
+  <div class="dh"><b>Кошик</b><button id="closeCart">✕</button></div>
+  <div id="items"></div>
+  <div class="df"><div id="total"></div>
+    <button class="btn pri" id="send">💬 Надіслати замовлення у Viber</button>
+    <a class="btn out" id="callCart">📞 Подзвонити</a>
+    <small>Або замовте через месенджер — список товарів скопіюється автоматично.</small></div>
+</aside>
+<div id="toast"></div>
+<script>window.PAGE_CAT="Рамки та перехідники";</script>
+<script src="photos.js"></script>
+<script src="sheet.js" data-next="app.js,extras.js"></script>
+</body>
+</html>

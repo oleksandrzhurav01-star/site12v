@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 Вольт — автоелектроніка, Івано-Франківськ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a href="index.html"><img class="logo" src="img/logo.png" alt="12 Вольт"></a>
+  <nav><a href="index.html" class=active>Головна</a><a href="catalog.html">Каталог</a><a href="about.html">Про компанію</a><a href="contacts.html">Контакти</a></nav>
+  <div class="right"><a class="ibtn" id="viberTop" title="Viber">💬</a><a class="ibtn" id="callTop" title="Подзвонити">📞</a><button class="ibtn cartb" id="cartBtn">🛒<span id="cartN">0</span></button></div>
+</div></header>
+<section class="hero" id="home"><img class="hero-car" src="img/car.svg" alt="" aria-hidden="true"><div class="wrap hero-in">
+  <div class="hero-tx">
+    <h1>Автоелектроніка,<br>акустика,<br><span>сигналізації</span></h1>
+    <p>Все для вашого авто — від кабелю до сигналізації</p>
+    <div class="hbtns"><a class="btn pri" href="catalog.html">🛍 Каталог товарів →</a><a class="btn out" id="callHero">📞 Подзвонити →</a></div>
+    <div class="feats">
+      <div>🛡<b>Гарантія якості</b><small>Тільки перевірені товари</small></div>
+      <div>🚚<b>Доставка</b><small>По всій Україні</small></div>
+      <div>🎧<b>Консультація</b><small>Телефон і Viber</small></div>
+    </div>
+  </div>
+</div></section>
+<section class="wrap hsearch"><form class="searchbar" id="hsForm" action="catalog.html">
+  <input id="q" name="q" type="search" autocomplete="off" placeholder="🔎 Знайти товар: назва, бренд, модель (напр. «pioneer», «jbl 6x9», «сигналізація»)">
+  <button class="btn pri" type="submit">Знайти</button></form>
+  <div class="qhints">Часто шукають: <a href="catalog.html?q=pioneer">Pioneer</a><a href="catalog.html?q=jbl">JBL</a><a href="catalog.html?q=android">Android</a><a href="catalog.html?q=сабвуфер">Сабвуфер</a><a href="catalog.html?q=led">LED лампи</a></div></section>
+<section class="wrap"><h2>Категорії</h2><div id="homeTiles" class="tiles"></div>
+  <p><a class="btn pri" href="catalog.html">Весь каталог →</a></p></section>
+<section class="wrap top-offers" id="topSec"><div class="toph"><h2>🔥 Топ пропозиції</h2><a class="link" href="catalog.html?price=1">Усі товари з ціною →</a></div><div id="topGrid" class="grid"></div></section>
+<footer><div class="wrap">📍 <a id="addr" target="_blank" rel="noopener"></a> · 📞 <a id="phoneLink"></a> · <span id="hours"></span> · <a href="dostavka-oplata.html">Оплата і доставка</a></div></footer>
+<div id="shade"></div>
+<aside id="drawer">
+  <div class="dh"><b>Кошик</b><button id="closeCart">✕</button></div>
+  <div id="items"></div>
+  <div class="df"><div id="total"></div>
+    <button class="btn pri" id="send">💬 Надіслати замовлення у Viber</button>
+    <a class="btn out" id="callCart">📞 Подзвонити</a>
+    <small>Або замовте через месенджер — список товарів скопіюється автоматично.</small></div>
+</aside>
+<div id="toast"></div>
+<script src="photos.js"></script>
+<script src="sheet.js" data-next="app.js,extras.js"></script>
+</body>
+</html>

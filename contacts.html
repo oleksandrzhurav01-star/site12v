@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контакти — 12 Вольт</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a href="index.html"><img class="logo" src="img/logo.png" alt="12 Вольт"></a>
+  <nav><a href="index.html">Головна</a><a href="catalog.html">Каталог</a><a href="about.html">Про компанію</a><a href="contacts.html" class=active>Контакти</a></nav>
+  <div class="right"><a class="ibtn" id="viberTop" title="Viber">💬</a><a class="ibtn" id="callTop" title="Подзвонити">📞</a><button class="ibtn cartb" id="cartBtn">🛒<span id="cartN">0</span></button></div>
+</div></header>
+<section class="wrap contacts">
+  <h1 class="ph">Контакти</h1>
+  <div class="cgrid">
+    <div class="cinfo">
+      <p>📍 <a id="addr" target="_blank" rel="noopener"></a></p>
+      <p>📞 <a id="phoneLink"></a></p>
+      <p>🕘 <span id="hours"></span></p>
+      <a class="btn viber" id="viberBtn">💬 Написати у Viber</a>
+    </div>
+    <iframe id="map" loading="lazy" title="Карта"></iframe>
+  </div>
+</section>
+<footer><div class="wrap">© 12 Вольт, Івано-Франківськ. Ціни та наявність уточнюйте за телефоном. · <a href="dostavka-oplata.html">Оплата і доставка</a></div></footer>
+<div id="shade"></div>
+<aside id="drawer">
+  <div class="dh"><b>Кошик</b><button id="closeCart">✕</button></div>
+  <div id="items"></div>
+  <div class="df"><div id="total"></div>
+    <button class="btn pri" id="send">💬 Надіслати замовлення у Viber</button>
+    <a class="btn out" id="callCart">📞 Подзвонити</a>
+    <small>Або замовте через месенджер — список товарів скопіюється автоматично.</small></div>
+</aside>
+<div id="toast"></div>
+<script src="photos.js"></script>
+<script src="sheet.js" data-next="app.js,extras.js"></script>
+</body>
+</html>
