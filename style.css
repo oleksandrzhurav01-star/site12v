@@ -265,3 +265,5 @@ nav a.active{display:inline;margin:0}
 .agree{display:block!important;line-height:1.5}.agree input{vertical-align:-3px;margin-right:6px}
 [data-theme=light] .qhints a{color:#4e5ca8;border-color:#d5d8e3;background:#fff}
 [data-theme=light] .qhints{color:#666a75}
+[data-theme=light] .top-offers .card.hot{background:linear-gradient(180deg,#f3f4ff,#fff);border-color:#c9cff0}
+[data-theme=light] .link{color:#4e5ca8}
