@@ -9,7 +9,7 @@ const SLUG={"Автоакустика": "avtoakustyka", "Магнітоли та
 const g=id=>document.getElementById(id)||document.createElement('div'),has=id=>!!document.getElementById(id),q1=s=>document.querySelector(s);
 const LS=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let fav=LS('fav12v',[]),cmp=LS('cmp12v',[]),rec=LS('rec12v',[]),lang=LS('lang12v','ua'),theme=LS('theme12v','dark'),pk='';
+let fav=LS('fav12v',[]),cmp=LS('cmp12v',[]),rec=LS('rec12v',[]),lang=LS('lang12v','ua'),theme=LS('theme12v','light'),pk='';
 const PS=24,tgUrl='https://t.me/'+EXTRA.telegram;
 S.sc=U.get('sc')||'';S.sp={};S.page=1;if(window.PAGE_CAT)S.cat=window.PAGE_CAT;
 const mq=(p,q)=>q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>(p.n+' '+p.d+' '+p.c).toLowerCase().includes(w)||p.t.includes(nz(w)));
@@ -255,15 +255,17 @@ const D=Object.fromEntries(`Головна|Home
 Ціна: |Price: 
 Товар не знайдено|Product not found
 ← До каталогу|← Back to catalog`.split('\n').map(l=>l.split('|')));
-const PH={'Ваше ім’я':'Your name','Телефон *':'Phone *','Коментар до замовлення':'Order comment','Місто та відділення Нової пошти':'City and Nova Poshta branch'};
+const PH={'Почніть вводити назву':'Start typing the city','Номер або адреса відділення':'Branch number or address','Вулиця, будинок, квартира':'Street, house, apartment','Марка й рік авто, побажання щодо встановлення тощо':'Car make and year, installation wishes, etc.','Ваше ім’я':'Your name','Телефон *':'Phone *','Коментар до замовлення':'Order comment','Місто та відділення Нової пошти':'City and Nova Poshta branch'};
 const RX=[[/^Знайдено товарів: (\d+)$/,'Found: $1'],[/^Показати всі \((\d+)\)$/,'Show all ($1)'],[/^Разом: (.*)$/,'Total: $1'],[/^Показати результати \((\d+)\)$/,'Show results ($1)'],[/^Пошук:.*$/,'🔎 Search: name, brand, model']];
 const orig=new WeakMap();let busy=false;
-function tr(s){const t=s.trim();if(D[t])return s.replace(t,D[t]);for(const[a,b]of RX)if(a.test(t))return s.replace(t,t.replace(a,b));return s}
+function tr(s){const t=s.trim();if(D[t])return s.replace(t,D[t]);const e=window.trEN&&trEN(t);if(e)return s.replace(t,e);for(const[a,b]of RX)if(a.test(t))return s.replace(t,t.replace(a,b));return s}
 function translate(){
   busy=true;g('langBtn')&&(g('langBtn').textContent=lang.toUpperCase());document.documentElement.lang=lang==='en'?'en':'uk';
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
   while(n=w.nextNode()){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)||!n.nodeValue.trim())continue;if(!orig.has(n))orig.set(n,n.nodeValue);const nv=lang==='en'?tr(orig.get(n)):orig.get(n);if(n.nodeValue!==nv)n.nodeValue=nv}
-  document.querySelectorAll('[placeholder]').forEach(e=>{if(!e.dataset.ph)e.dataset.ph=e.placeholder;const o=e.dataset.ph,nv=lang==='en'?(/^🔎/.test(o)?'🔎 Search: name, brand, model (e.g. “mvh 29” or “jbl 6x9”)':PH[o]||o):o;if(e.placeholder!==nv)e.placeholder=nv});
+  document.querySelectorAll('[placeholder]').forEach(e=>{if(!e.dataset.ph)e.dataset.ph=e.placeholder;const o=e.dataset.ph,nv=lang==='en'?(/^🔎/.test(o)?'🔎 Search: name, brand, model (e.g. “pioneer”, “jbl 6x9”)':PH[o]||(window.trEN&&trEN(o))||o):o;if(e.placeholder!==nv)e.placeholder=nv});
+  document.querySelectorAll('[title],[alt]').forEach(e=>['title','alt'].forEach(a=>{const v=e.getAttribute(a);if(!v)return;const k='o'+a;if(!e.dataset[k])e.dataset[k]=v;const o=e.dataset[k],nv=lang==='en'?(D[o]||(window.trEN&&trEN(o))||o):o;if(v!==nv)e.setAttribute(a,nv)}));
+  if(!window.__t0)window.__t0=document.title;document.title=lang==='en'?(window.trEN&&trEN(__t0.split(' — ')[0])||__t0.split(' — ')[0])+' — 12 Volt':__t0;
   busy=false;
 }
 let tmo;new MutationObserver(()=>{if(busy||lang!=='en')return;clearTimeout(tmo);tmo=setTimeout(translate,60)}).observe(document.body,{childList:true,subtree:true,characterData:true});

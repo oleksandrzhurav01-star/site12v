@@ -263,3 +263,5 @@ nav a.active{display:inline;margin:0}
 @media(max-width:820px){.cogrid{grid-template-columns:1fr}.cosum{position:static}.row2{grid-template-columns:1fr}}
 .opt[hidden],.dfields[hidden]{display:none!important}
 .agree{display:block!important;line-height:1.5}.agree input{vertical-align:-3px;margin-right:6px}
+[data-theme=light] .qhints a{color:#4e5ca8;border-color:#d5d8e3;background:#fff}
+[data-theme=light] .qhints{color:#666a75}
