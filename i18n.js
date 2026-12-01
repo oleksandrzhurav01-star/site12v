@@ -28,7 +28,7 @@ const W={ // цілі фрази (точний збіг після trim)
 'Усі товари з ціною →':'All priced products →','Показати ще':'Show more','Порівняти':'Compare','Швидкий перегляд':'Quick view',
 '✅ В наявності':'✅ In stock','В наявності':'In stock','під замовлення':'on order','Під замовлення':'On order','Подзвонити':'Call','💬 Viber':'💬 Viber',
 'Тема':'Theme','Мова':'Language','Ціна за запитом':'Price on request','ціна за запитом':'price on request','за запитом':'on request',
-'Пошук':'Search','Про компанію':'About us','Магазин':'Store','Адреса':'Address','Телефон':'Phone','Графік роботи':'Opening hours',
+'Пошук':'Search','Про компанію':'About us','Про магазин':'About the store','Графік роботи уточнюйте за телефоном':'Opening hours: please ask by phone','Магазин':'Store','Адреса':'Address','Телефон':'Phone','Графік роботи':'Opening hours',
 'Як нас знайти':'How to find us','Написати':'Message us','Напишіть нам':'Write to us','Ми на карті':'Find us on the map',
 '⏳ Завантажуємо товари…':'⏳ Loading products…','Оплата і доставка':'Payment & delivery','Інше':'Other',
 // кошик і оформлення
