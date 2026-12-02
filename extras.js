@@ -171,7 +171,7 @@ if(PRODUCTS[pid]){
   }
   if(rec.length&&!location.pathname.includes('contacts')&&!location.pathname.includes('about'))html+=sec('Нещодавно переглянуті',rec.slice(0,4).map(i=>PRODUCTS[i]));
 }
-if(ft&&html)ft.insertAdjacentHTML('beforebegin',html);
+const rvA=document.querySelector('[data-reviews][data-product=""]');if(html)(rvA||ft)&&(rvA||ft).insertAdjacentHTML('beforebegin',html);
 // ---------- мови UA / EN ----------
 const D=Object.fromEntries(`Головна|Home
 Каталог|Catalog
