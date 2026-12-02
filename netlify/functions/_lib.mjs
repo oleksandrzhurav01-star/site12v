@@ -1,5 +1,5 @@
 // Спільний код для функцій: читання цін з Google Таблиці і відправка в Telegram
-export const SHEET_ID = process.env.SHEET_ID || '1wwc-tu7oTCywaUdtx7Bh9ZaE9WSHqBcX5Dxh8E9DhD8';
+export const SHEET_ID = process.env.SHEET_ID || '1Ww2DsypfGYlb15gHoC2eUtadW3IeLNKUbRm27mXaiHU';
 export const TABS = ['Автоакустика','Магнітоли та мультимедіа','Сигналізації','Сабвуфери','Сабвуфери (динаміки)','Підсилювачі',
   'Відеореєстратори','Дзеркала-реєстратори','Камери та монітори','Ксенон і LED','Парктроніки','Навігатори',
   'Антирадари','Шумоізоляція','Кабелі та аксесуари','Рамки та перехідники'];
