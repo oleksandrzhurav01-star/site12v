@@ -12,6 +12,8 @@ const SHEET = {
 };
 // ======================================
 // шлях до головного фото товару
+window.ratingBadge=name=>{const l=(window.REVIEWS||[]).filter(x=>x.p===name);if(!l.length)return '';const a=l.reduce((s,x)=>s+x.r,0)/l.length;
+  return `<div class="rbadge"><span class="stars">${'★'.repeat(Math.round(a))}<i>${'★'.repeat(5-Math.round(a))}</i></span> <small>${l.length}</small></div>`};
 window.pimg=p=>(p.ph&&p.ph[0])||`${p.s}.jpg`;
 (function(){
   const me=document.currentScript, next=(me.dataset.next||'').split(',').filter(Boolean);
@@ -94,7 +96,15 @@ window.pimg=p=>(p.ph&&p.ph[0])||`${p.s}.jpg`;
   const withTimeout=p=>Promise.race([p,new Promise((_,b)=>setTimeout(()=>b(new Error('timeout')),SHEET.timeout))]);
   document.documentElement.classList.add('loading');
   const gr=document.getElementById('grid');if(gr)gr.innerHTML='<div class="empty">⏳ Завантажуємо товари…</div>';
-  withTimeout(Promise.all(SHEET.tabs.map(loadTab))).then(parts=>{
+  // Відгуки: вкладка «Відгуки» (Товар | Ім'я | Оцінка | Відгук | Дата). Порожній «Товар» = відгук про магазин.
+  window.REVIEWS=[];
+  const revP=fetch(`https://docs.google.com/spreadsheets/d/${SHEET.id}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent('Відгуки')}`,{cache:'no-store'})
+    .then(r=>r.ok?r.text():'').then(t=>{const rows=parseCSV(t);if(!rows.length)return [];const H=rows[0].map(h=>h.trim()),c=n=>H.indexOf(n);
+      if(c('Оцінка')<0||c('Відгук')<0)return [];
+      return rows.slice(1).map(r=>({p:(r[c('Товар')]||'').trim(),n:(r[c("Ім'я")]??r[c('Імʼя')]??r[c('Ім’я')]??'').trim()||'Покупець',
+        r:Math.max(1,Math.min(5,Math.round(parseFloat(r[c('Оцінка')])||5))),t:(r[c('Відгук')]||'').trim(),d:(c('Дата')<0?'':(r[c('Дата')]||'').trim())})).filter(x=>x.t)})
+    .catch(()=>[]).then(l=>{window.REVIEWS=l;try{localStorage.setItem('rev12v',JSON.stringify(l))}catch(e){}});
+  withTimeout(Promise.all([...SHEET.tabs.map(loadTab),revP]).then(a=>a.slice(0,-1))).then(parts=>{
     // Якщо вкладку з такою назвою не знайдено, Google віддає перший аркуш — відкидаємо такі дублікати
     const first=parts[0][0]&&parts[0][0].n;
     parts=parts.map((p,i)=>i&&p.length&&first&&p[0].n===first?(console.warn('Немає вкладки «'+SHEET.tabs[i]+'»'),[]):p);
@@ -105,6 +115,7 @@ window.pimg=p=>(p.ph&&p.ph[0])||`${p.s}.jpg`;
   }).catch(err=>{
     console.warn('Google Таблиця недоступна:',err);
     let cached=null;try{cached=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+    try{window.REVIEWS=JSON.parse(localStorage.getItem('rev12v'))||[]}catch(e){}
     if(cached&&cached.length)return finish(cached);
     loadScript('products.js').then(()=>{window.FALLBACK_CURRENCY='$';finish(PRODUCTS)}).catch(()=>finish([]));
   });

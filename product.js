@@ -22,6 +22,7 @@ else{
       <p class="pnote">Повні характеристики, комплектацію та наявність уточнюйте в консультанта за телефоном або у Viber.</p>
     </div>
   </div>
+  <section class="reviews" data-reviews data-product="${esc(p.n)}"></section>
   ${sim.length?`<h2>Схожі товари</h2><div class="grid">${sim.map(x=>`<div class="card"><a class="ico" href="product.html?id=${x.i}"><img src="${pimg(x)}" alt="" loading="lazy" onerror="this.replaceWith('${ICONS[x.c]||'⚡'}')"></a><a class="name" href="product.html?id=${x.i}">${esc(x.n)}</a>${price(x)}<button class="btn" data-add="${x.i}">У кошик</button></div>`).join('')}</div>`:''}`;
 }
 

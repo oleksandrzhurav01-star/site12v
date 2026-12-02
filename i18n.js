@@ -54,6 +54,12 @@ const W={ // цілі фрази (точний збіг після trim)
 'Разом:':'Total:','Карта':'Map','12 Вольт':'12 Volt','Магазин на вул. Гетьмана Мазепи, 27А':'Store at 27A Hetmana Mazepy St','Обране':'Favorites','Порівняння':'Compare','Подзвонити':'Call',
 'вул. Гетьмана Мазепи, 27А, Івано-Франківськ, 76018':'27A Hetmana Mazepy St, Ivano-Frankivsk, 76018','© 12 Вольт, Івано-Франківськ. Ціни та наявність уточнюйте за телефоном.':'© 12 Volt, Ivano-Frankivsk. Please confirm prices and availability by phone.',
 '12 Вольт, Івано-Франківськ. Ціни та наявність уточнюйте за телефоном.':'12 Volt, Ivano-Frankivsk. Please confirm prices and availability by phone.',
+'Відгуки про товар':'Product reviews','Відгуки про магазин':'Store reviews','✍️ Залишити відгук':'✍️ Write a review','Ваше ім’я *':'Your name *',
+'Телефон або email':'Phone or email','(не публікується)':'(not published)','Відгук *':'Review *','Надіслати відгук':'Submit review','Надсилаємо…':'Sending…',
+'Про цей товар ще немає відгуків. Будьте першим!':'No reviews for this product yet. Be the first!','Відгуків на сайті ще немає — залиште перший!':'No reviews on the site yet — leave the first one!',
+'✅ Дякуємо! Відгук з’явиться на сайті після перевірки.':'✅ Thank you! Your review will appear after moderation.','Вкажіть ім’я':'Please enter your name','Напишіть кілька слів у відгуку':'Please write a few words',
+'Не вдалося надіслати. Спробуйте пізніше або напишіть нам у Viber.':'Could not send. Please try later or message us on Viber.',
+'Що сподобалось у товарі, як працює, чи рекомендуєте?':'What did you like, how does it work, would you recommend it?','Як вас обслужили, що сподобалось у магазині?':'How was the service, what did you like about the store?',
 // плитки, описи категорій
 'Акція':'Sale','Новинка':'New',
 };
@@ -102,7 +108,7 @@ const S={ // речення в описах (без назви товару)
 };
 // частини значень: одиниці та слова
 const U=[[/(\d)\s*Вт(?![А-Яа-яіїєґ])/g,'$1 W'],[/(\d)\s*лм(?![А-Яа-яіїєґ])/g,'$1 lm'],[/(\d)\s*мм(?![А-Яа-яіїєґ])/g,'$1 mm'],[/(\d)\s*см(?![А-Яа-яіїєґ])/g,'$1 cm'],[/(\d)\s*м(?![А-Яа-яіїєґ])/g,'$1 m'],[/(\d)\s*ГБ(?![А-Яа-яіїєґ])/g,'$1 GB'],[/(\d)\s*МБ(?![А-Яа-яіїєґ])/g,'$1 MB'],
-  [/ОЗП/g,'RAM'],[/^Блок/,'Control unit'],[/^Лампа/,'Bulb'],[/^Комплект/,'Kit'],[/^Переходник/,'Adapter'],[/^Реле/,'Relay'],[/^Монитор/,'Monitor'],[/биксенон/,'bi-xenon'],[/простая/,'standard'],[/(\d)\s*шт\./g,'$1 pcs'],[/ціна за запитом/g,'price on request'],[/\+ товари без ціни/g,'+ items without price'],[/овальна/g,'oval'],[/до (\d)/g,'up to $1'],[/(\d)-канальний/g,'$1-channel'],[/(\d)-канальна/g,'$1-channel'],[/метр(а|ів)?(?![А-Яа-яіїєґ])/g,'m'],
+  [/ОЗП/g,'RAM'],[/(\d+) відгук(ів|и)? у Google →/,'$1 Google reviews →'],[/^1 відгук$/,'1 review'],[/^(\d+) відгук(ів|и)?$/,'$1 reviews'],[/^Блок/,'Control unit'],[/^Лампа/,'Bulb'],[/^Комплект/,'Kit'],[/^Переходник/,'Adapter'],[/^Реле/,'Relay'],[/^Монитор/,'Monitor'],[/биксенон/,'bi-xenon'],[/простая/,'standard'],[/(\d)\s*шт\./g,'$1 pcs'],[/ціна за запитом/g,'price on request'],[/\+ товари без ціни/g,'+ items without price'],[/овальна/g,'oval'],[/до (\d)/g,'up to $1'],[/(\d)-канальний/g,'$1-channel'],[/(\d)-канальна/g,'$1-channel'],[/метр(а|ів)?(?![А-Яа-яіїєґ])/g,'m'],
   [/(\d[\d\s]*)\s*грн/g,'$1 UAH'],[/^від /,'from '],[/(\d+) товар(ів|и|а)?$/,'$1 products'],[/корпус-«кубик»/g,'cube enclosure'],[/корпус-труба/g,'tube enclosure'],
   [/корпус-трапеція/g,'trapezoid enclosure'],[/активний — зі вбудованим підсилювачем/g,'active — with built-in amplifier'],[/Лінійка/g,'RCA cable'],[/Комплект для/g,'Wiring kit for'],
   [/підсилювача/g,'amplifier'],[/Розгалужувач/g,'Splitter'],[/провода/g,'wire'],[/На (\d) USB/g,'For $1 USB'],[/на (\d)/g,'for $1'],[/бухта/g,'roll'],[/Акустичний кабель/g,'Speaker cable'],[/клеми/g,'terminals'],[/Термінал для сабвуфера/g,'Subwoofer terminal'],[/під кутом/g,'angled']];
