@@ -7,14 +7,11 @@ const SHEET = {
   tabs: ['Автоакустика','Магнітоли та мультимедіа','Сигналізації','Сабвуфери','Сабвуфери (динаміки)','Підсилювачі',
          'Відеореєстратори','Дзеркала-реєстратори','Камери та монітори','Ксенон і LED','Парктроніки','Навігатори',
          'Антирадари','Шумоізоляція','Кабелі та аксесуари','Рамки та перехідники'],
-  // Ціни: у таблиці в доларах (стовпець «Ціна»), на сайті в гривнях = Ціна × курс з аркуша «Курс».
-  rateTab: 'Курс', defaultRate: 45.1, defaultRound: 5,
+  priceUah: true, // true — ціни з колонки «Ціна, грн»; false — з колонки «Ціна»
   timeout: 8000   // мс; якщо таблиця не відповіла — показуємо останню збережену копію або products.js
 };
 // ======================================
 // шлях до головного фото товару
-window.ratingBadge=name=>{const l=(window.REVIEWS||[]).filter(x=>x.p===name);if(!l.length)return '';const a=l.reduce((s,x)=>s+x.r,0)/l.length;
-  return `<div class="rbadge"><span class="stars">${'★'.repeat(Math.round(a))}<i>${'★'.repeat(5-Math.round(a))}</i></span> <small>${l.length}</small></div>`};
 window.pimg=p=>(p.ph&&p.ph[0])||`${p.s}.jpg`;
 (function(){
   const me=document.currentScript, next=(me.dataset.next||'').split(',').filter(Boolean);
@@ -31,11 +28,7 @@ window.pimg=p=>(p.ph&&p.ph[0])||`${p.s}.jpg`;
     if(f!==''||row.length){row.push(f);rows.push(row)}
     return rows.filter(r=>r.some(x=>x.trim()!==''));
   }
-  const num=v=>{v=String(v||'').replace(/[\s\u00a0$₴]|грн|usd/gi,'');
-    if(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(v))v=v.replace(/,/g,'');else if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(v))v=v.replace(/\./g,'').replace(',','.');else v=v.replace(',','.');
-    const n=parseFloat(v.replace(/[^\d.]/g,''));return isFinite(n)&&n>0?n:null};
-  let RATE=null,ROUND=SHEET.defaultRound;
-  const toUah=usd=>usd==null||!RATE?null:Math.round(usd*RATE/ROUND)*ROUND;
+  const num=v=>{v=String(v||'').replace(/[\s ]/g,'').replace(',','.').replace(/[^\d.]/g,'');const n=parseFloat(v);return isFinite(n)&&n>0?n:null};
   const yes=v=>/^(так|yes|true|1|\+|від)$/i.test(String(v||'').trim());
 
   // Якщо в таблиці порожній «Опис» — складаємо його автоматично з категорії та характеристик
@@ -61,29 +54,27 @@ window.pimg=p=>(p.ph&&p.ph[0])||`${p.s}.jpg`;
   function toProducts(tab,rows){
     if(rows.length<2)return [];
     const H=rows[0].map(h=>h.trim()),col=n=>H.indexOf(n);
-    const iN=col('Назва товару')>=0?col('Назва товару'):col('Назва');if(iN<0)return [];
-    const NEW=col('Назва товару')>=0||col('Ціна, грн')<0;
+    const iN=col('Назва');if(iN<0)return [];
     const g=(r,n)=>{const i=col(n);return i<0?'':(r[i]||'').trim()};
     return rows.slice(1).filter(r=>(r[iN]||'').trim()).map(r=>{
-      const name=(r[iN]||'').trim(),M=(window.CATALOG_META||{})[name]||{};
       // «Файл фото»: одне або кілька фото через кому / новий рядок — ім'я файлу з img/products або повне посилання https://...
-      const extra=[M.ph,(window.EXTRA_PHOTOS||{})[name]].filter(Boolean).join(',');
+      const extra=(window.EXTRA_PHOTOS||{})[g(r,'Назва')]||'';
       const pics=[...new Set((g(r,'Файл фото')+','+extra).split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean))]
         .filter(x=>/^https?:\/\//i.test(x)||!window.PHOTOS||window.PHOTOS.has(x.replace(/\.(jpe?g|png|webp)$/i,'')))
         .map(x=>/^https?:\/\//i.test(x)?x:(/\.(jpe?g|png|webp)$/i.test(x)?x:x+'.jpg'));
       const file=(g(r,'Файл фото')||extra).split(/[\n,;]+/)[0].trim().replace(/\.jpe?g$/i,'');
       const sp=g(r,'Характеристики').split(/\r?\n|;\s*/).map(s=>s.trim()).filter(Boolean)
         .map(s=>{const k=s.indexOf(':');return k>0?[s.slice(0,k).trim(),s.slice(k+1).trim()]:null}).filter(x=>x&&x[1]);
-      const uah=NEW?toUah(num(g(r,'Ціна'))):num(g(r,'Ціна, грн'));
-      return {n:name,d:g(r,'Опис з прайсу'),c:tab,sc:g(r,'Підкатегорія')||M.sc||'',
-        p:uah,f:yes(g(r,'Ціна «від»'))||!!M.f,sp,ft:'',ds:g(r,'Опис')||autoDesc(name,tab,sp),
+      const uah=num(g(r,'Ціна, грн')),base=num(g(r,'Ціна'));
+      return {n:g(r,'Назва'),d:g(r,'Опис з прайсу'),c:tab,sc:g(r,'Підкатегорія'),
+        p:SHEET.priceUah?uah:base,f:yes(g(r,'Ціна «від»')),sp,ft:'',ds:g(r,'Опис')||autoDesc(g(r,'Назва'),tab,sp),
         av:g(r,'В наявності'),s:file||undefined,
         ph:pics,h:pics.length?1:0,top:yes(g(r,'Топ'))};
     });
   }
   function loadTab(tab){
     const u=`https://docs.google.com/spreadsheets/d/${SHEET.id}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(tab)}`;
-    return fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>parseCSV(t));
+    return fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>toProducts(tab,parseCSV(t)));
   }
   function loadScript(src){return new Promise((ok,bad)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=bad;document.body.appendChild(s)})}
   async function runNext(){for(const s of next)await loadScript(s)}
@@ -103,19 +94,7 @@ window.pimg=p=>(p.ph&&p.ph[0])||`${p.s}.jpg`;
   const withTimeout=p=>Promise.race([p,new Promise((_,b)=>setTimeout(()=>b(new Error('timeout')),SHEET.timeout))]);
   document.documentElement.classList.add('loading');
   const gr=document.getElementById('grid');if(gr)gr.innerHTML='<div class="empty">⏳ Завантажуємо товари…</div>';
-  // Відгуки: вкладка «Відгуки» (Товар | Ім'я | Оцінка | Відгук | Дата). Порожній «Товар» = відгук про магазин.
-  window.REVIEWS=[];
-  const revP=fetch(`https://docs.google.com/spreadsheets/d/${SHEET.id}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent('Відгуки')}`,{cache:'no-store'})
-    .then(r=>r.ok?r.text():'').then(t=>{const rows=parseCSV(t);if(!rows.length)return [];const H=rows[0].map(h=>h.trim()),c=n=>H.indexOf(n);
-      if(c('Оцінка')<0||c('Відгук')<0)return [];
-      return rows.slice(1).map(r=>({p:(r[c('Товар')]||'').trim(),n:(r[c("Ім'я")]??r[c('Імʼя')]??r[c('Ім’я')]??'').trim()||'Покупець',
-        r:Math.max(1,Math.min(5,Math.round(parseFloat(r[c('Оцінка')])||5))),t:(r[c('Відгук')]||'').trim(),d:(c('Дата')<0?'':(r[c('Дата')]||'').trim())})).filter(x=>x.t)})
-    .catch(()=>[]).then(l=>{window.REVIEWS=l;try{localStorage.setItem('rev12v',JSON.stringify(l))}catch(e){}});
-  // аркуш «Курс»: рядок «Курс долара…» і «Округлювати…» (без заголовків)
-  const rateP=fetch(`https://docs.google.com/spreadsheets/d/${SHEET.id}/gviz/tq?tqx=out:csv&headers=0&sheet=${encodeURIComponent(SHEET.rateTab)}`,{cache:'no-store'})
-    .then(r=>r.ok?r.text():'').then(t=>{parseCSV(t).forEach(r=>{const k=(r[0]||'').toLowerCase(),v=num(r[1]);if(!v)return;
-      if(/курс/.test(k))RATE=v;else if(/округл/.test(k))ROUND=v})}).catch(()=>{});
-  withTimeout(Promise.all([...SHEET.tabs.map(loadTab),revP,rateP]).then(a=>{if(!RATE)RATE=SHEET.defaultRate;return a.slice(0,SHEET.tabs.length).map((rows,i)=>toProducts(SHEET.tabs[i],rows))})).then(parts=>{
+  withTimeout(Promise.all(SHEET.tabs.map(loadTab))).then(parts=>{
     // Якщо вкладку з такою назвою не знайдено, Google віддає перший аркуш — відкидаємо такі дублікати
     const first=parts[0][0]&&parts[0][0].n;
     parts=parts.map((p,i)=>i&&p.length&&first&&p[0].n===first?(console.warn('Немає вкладки «'+SHEET.tabs[i]+'»'),[]):p);
@@ -126,8 +105,7 @@ window.pimg=p=>(p.ph&&p.ph[0])||`${p.s}.jpg`;
   }).catch(err=>{
     console.warn('Google Таблиця недоступна:',err);
     let cached=null;try{cached=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-    try{window.REVIEWS=JSON.parse(localStorage.getItem('rev12v'))||[]}catch(e){}
     if(cached&&cached.length)return finish(cached);
-    loadScript('products.js').then(()=>{RATE=RATE||SHEET.defaultRate;PRODUCTS.forEach(p=>p.p=toUah(p.p));finish(PRODUCTS)}).catch(()=>finish([]));
+    loadScript('products.js').then(()=>{window.FALLBACK_CURRENCY='$';finish(PRODUCTS)}).catch(()=>finish([]));
   });
 })();
